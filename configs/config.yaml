@@ -1,0 +1,42 @@
+# Central configuration: every path, window parameter and hyperparameter lives here.
+seed: 42
+
+data:
+  raw_dir: data/raw/MHEALTHDATASET
+  sampling_rate_hz: 50
+  drop_null_class: true          # label 0 = unlabeled transitions (72% of rows)
+  channels: all                  # "all" or a list of channel names (see src/data.py)
+
+windowing:
+  size: 128                      # samples (2.56 s at 50 Hz)
+  step: 64                       # 50% overlap; step == size means no overlap
+
+features:
+  statistics: [mean, std, min, max, median, iqr, rms]
+
+evaluation:
+  strategy: loso                 # random | stratified | temporal | subject_holdout | loso
+  test_size: 0.3                 # used by random / stratified / temporal / subject_holdout
+  holdout_subjects: [9, 10]      # used by subject_holdout and as final unseen subjects
+
+tuning:
+  inner_cv_folds: 3              # GroupKFold on training subjects only (nested CV)
+  scoring: f1_macro
+
+models:
+  knn:
+    n_neighbors: [3, 5, 9, 15]
+    weights: [uniform, distance]
+  logreg:
+    C: [0.01, 0.1, 1, 10]
+  svm:
+    C: [0.1, 1, 10]
+    gamma: [scale, 0.01, 0.001]
+  random_forest:
+    n_estimators: [100, 300]
+    max_depth: [null, 10, 20]
+
+final_model: random_forest       # model trained by main.py and saved for test.py
+output:
+  model_path: models/best_model.pkl
+  results_dir: results
