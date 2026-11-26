@@ -1,0 +1,14 @@
+label,activity,rows,share_pct,seconds_per_subject_mean,seconds_per_subject_min,blocks_per_subject_max
+0,null (label 0),872550,71.77,1745.1,1292.28,18
+1,standing,30720,2.53,61.44,61.44,1
+2,sitting,30720,2.53,61.44,61.44,1
+3,lying,30720,2.53,61.44,61.44,1
+4,walking,30720,2.53,61.44,61.44,1
+5,climbing_stairs,30720,2.53,61.44,61.44,6
+6,waist_bends,28315,2.33,56.63,43.02,1
+7,arm_elevation,29441,2.42,58.88,41.98,1
+8,crouching,29337,2.41,58.67,46.08,1
+9,cycling,30720,2.53,61.44,61.44,1
+10,jogging,30720,2.53,61.44,61.44,1
+11,running,30720,2.53,61.44,61.44,1
+12,jumping,10342,0.85,20.68,20.48,1

@@ -1,5 +1,4 @@
 data/raw/
-models/*.pkl
 __pycache__/
 *.pyc
 .venv/
