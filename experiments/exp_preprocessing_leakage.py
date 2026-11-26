@@ -7,14 +7,16 @@ A1. Window overlap: step = size (0 %), size/2 (50 %), size/4 (75 %).
 A2. Normalization: StandardScaler fitted on ALL windows before splitting
     (leaky: test statistics enter training) vs fitted inside the Pipeline on
     training folds only (correct, see src/model.py).
-A3. (optional, TODO) Sensor subsets: all channels vs chest / ankle / arm only.
+A3. Sensor subsets: all 23 channels vs a single body location (chest, ankle,
+    arm). With fewer sensors the task is harder, so the gap between the random
+    split and LOSO is no longer hidden by a ceiling near 1.0.
 
 Hyperparameters are kept at fixed defaults on purpose: this experiment isolates
 the effect of preprocessing; tuning is studied in Experiment C.
 
 Run from the project root:  python -m experiments.exp_preprocessing_leakage
 Outputs: results/exp_overlap.csv, results/exp_normalization.csv,
-         results/fig_overlap.png
+         results/exp_sensors.csv, results/fig_overlap.png, results/fig_sensors.png
 """
 import matplotlib
 matplotlib.use("Agg")
@@ -23,7 +25,7 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
-from src.data import load_dataset
+from src.data import CHANNELS, load_dataset
 from src.evaluate import compute_metrics, get_splits
 from src.model import build_model
 from src.preprocessing import extract_features, make_windows
@@ -34,6 +36,12 @@ STRATEGIES = ["random", "loso"]
 # Categorical slots 1-2 of a colorblind-safe palette.
 COLORS = {"random": "#2a78d6", "loso": "#eb6834"}
 LABELS = {"random": "Random split", "loso": "LOSO (unseen person)"}
+SENSOR_SUBSETS = {
+    "all sensors": CHANNELS,
+    "chest acc": [c for c in CHANNELS if c.startswith("chest_acc")],
+    "ankle (acc+gyro+mag)": [c for c in CHANNELS if c.startswith("ankle")],
+    "arm (acc+gyro+mag)": [c for c in CHANNELS if c.startswith("arm")],
+}
 
 
 def evaluate(name, X, data, strategy, config, global_scaling=False) -> dict:
@@ -55,9 +63,9 @@ def evaluate(name, X, data, strategy, config, global_scaling=False) -> dict:
     return {"f1_mean": scores.mean(), "f1_std": scores.std(), "f1_min": scores.min()}
 
 
-def featurize(df, size, step, config):
-    """Windows + feature matrix for one (size, step) setting."""
-    data = make_windows(df, size, step, config["data"]["channels"])
+def featurize(df, size, step, config, channels=None):
+    """Windows + feature matrix for one (size, step) setting and channel set."""
+    data = make_windows(df, size, step, channels or config["data"]["channels"])
     X, _ = extract_features(data.X, config["features"]["statistics"], data.channels)
     return data, X
 
@@ -92,6 +100,51 @@ def run_normalization(df, config) -> pd.DataFrame:
                 rows.append({"model": name, "strategy": strategy, "scaling": scaling, **r})
                 print(f"{name:<13} {strategy:<6} {scaling:<15} F1 {r['f1_mean']:.4f}", flush=True)
     return pd.DataFrame(rows)
+
+
+def run_sensor_subsets(df, config) -> pd.DataFrame:
+    """A3: same pipeline and models, only the set of sensor channels changes."""
+    w = config["windowing"]
+    rows = []
+    for subset, channels in SENSOR_SUBSETS.items():
+        data, X = featurize(df, w["size"], w["step"], config, channels)
+        for name in MODELS:
+            for strategy in STRATEGIES:
+                r = evaluate(name, X, data, strategy, config)
+                rows.append({"sensors": subset, "n_channels": len(channels),
+                             "model": name, "strategy": strategy, **r})
+                print(f"{subset:<21} {name:<13} {strategy:<6} F1 {r['f1_mean']:.3f}", flush=True)
+    return pd.DataFrame(rows)
+
+
+def plot_sensors(results: pd.DataFrame, path) -> None:
+    """Dumbbell chart: random-split vs LOSO score per sensor subset, one panel per model."""
+    subsets = list(SENSOR_SUBSETS)
+    fig, axes = plt.subplots(1, len(MODELS), figsize=(9, 3.4), sharex=True, sharey=True)
+    for ax, name in zip(axes, MODELS):
+        sub = results[results["model"] == name].set_index(["sensors", "strategy"])["f1_mean"]
+        for y, subset in enumerate(subsets):
+            lo, hi = sub[(subset, "loso")], sub[(subset, "random")]
+            ax.plot([lo, hi], [y, y], color="#c9c9c9", lw=2, zorder=1)
+            for strategy, v in [("random", hi), ("loso", lo)]:
+                ax.scatter(v, y, s=60, color=COLORS[strategy], zorder=2,
+                           edgecolor="white", linewidth=1.5, label=LABELS[strategy] if y == 0 else None)
+            ax.text((lo + hi) / 2, y + 0.22, f"gap {hi - lo:.2f}", ha="center", fontsize=8, color="#555555")
+        ax.set_yticks(range(len(subsets)), subsets)
+        ax.set_ylim(-0.6, len(subsets) - 0.4)
+        ax.invert_yaxis()
+        ax.set_title(name.replace("_", " "), fontsize=11)
+        ax.set_xlabel("Macro F1")
+        ax.grid(axis="x", color="#e5e5e5", lw=0.8)
+        ax.set_axisbelow(True)
+        for side in ["top", "right"]:
+            ax.spines[side].set_visible(False)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=9, ncol=2, loc="lower center")
+    fig.suptitle("Fewer sensors: the random split hides a much larger cross-subject drop", fontsize=11)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
 
 
 def plot_overlap(results: pd.DataFrame, path) -> None:
@@ -136,6 +189,11 @@ def run() -> None:
 
     print("== A2: normalization ==")
     run_normalization(df, config).to_csv(out / "exp_normalization.csv", index=False)
+
+    print("== A3: sensor subsets ==")
+    sensors = run_sensor_subsets(df, config)
+    sensors.to_csv(out / "exp_sensors.csv", index=False)
+    plot_sensors(sensors, out / "fig_sensors.png")
     print(f"Results written to {out}")
 
 

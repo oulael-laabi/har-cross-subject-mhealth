@@ -27,6 +27,7 @@ python main.py --skip-cv       # train and save the final model only
 python test.py                 # inference on an unseen subject with models/best_model.pkl
 python test.py --log data/raw/MHEALTHDATASET/mHealth_subject10.log
 
+python -m experiments.eda
 python -m experiments.exp_splits
 python -m experiments.exp_preprocessing_leakage
 python -m experiments.exp_tuning
