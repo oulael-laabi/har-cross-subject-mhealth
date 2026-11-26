@@ -57,13 +57,13 @@ Ensemble : §1 Objectif, §5 Limites et perspectives, relecture croisée du code
 ## 6. Tâches détaillées
 
 ### Oula — Prétraitement et fuites liées au prétraitement (Expérience A)
-- [ ] Relire et commenter `src/data.py` et `src/preprocessing.py` (responsable de ces modules).
-- [ ] Analyse exploratoire : répartition des labels (72 % de label 0), durée par activité et par sujet, allure des signaux → 1 figure.
-- [ ] Justifier : suppression du label 0, fenêtre 2,56 s, fenêtres à l'intérieur des segments, choix des 7 statistiques.
-- [ ] A1 — Chevauchement : pas = 128 / 64 / 32 (0 / 50 / 75 %), split aléatoire vs LOSO → `results/exp_overlap.csv` + figure.
-- [ ] A2 — Normalisation : scaler ajusté sur toutes les données avant le split vs dans le Pipeline → `results/exp_normalization.csv`.
-- [ ] A3 (option) — Sous-ensembles de capteurs : tous / poitrine / cheville / bras.
-- [ ] Rapport §2 Prétraitement (~1,5 page) + ses slides.
+- [x] Relire et commenter `src/data.py` et `src/preprocessing.py` (responsable de ces modules).
+- [x] Analyse exploratoire : répartition des labels (72 % de label 0), durée par activité et par sujet, allure des signaux → 1 figure.
+- [x] Justifier : suppression du label 0, fenêtre 2,56 s, fenêtres à l'intérieur des segments, choix des 7 statistiques.
+- [x] A1 — Chevauchement : pas = 128 / 64 / 32 (0 / 50 / 75 %), split aléatoire vs LOSO → `results/exp_overlap.csv` + figure.
+- [x] A2 — Normalisation : scaler ajusté sur toutes les données avant le split vs dans le Pipeline → `results/exp_normalization.csv`.
+- [x] A3 (option) — Sous-ensembles de capteurs : tous / poitrine / cheville / bras.
+- [~] Rapport §2 Prétraitement : brouillon dans `docs/report_section2_preprocessing.md` ; slides à faire.
 
 ### Dina — Stratégies de découpage (Expérience B)
 - [ ] Relire et commenter `src/evaluate.py` (responsable de ce module).
