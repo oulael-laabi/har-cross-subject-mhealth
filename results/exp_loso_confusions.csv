@@ -1,0 +1,8 @@
+scope,true,predicted,count,share_of_true
+all subjects (svm),jogging,running,98,0.20851063829787234
+all subjects (svm),running,jogging,59,0.125531914893617
+all subjects (svm),crouching,climbing_stairs,19,0.04279279279279279
+all subjects (svm),climbing_stairs,walking,18,0.03879310344827586
+all subjects (svm),jumping,jogging,6,0.04
+all subjects (svm),crouching,waist_bends,1,0.0022522522522522522
+subject 6 (svm),jogging,running,47,1.0

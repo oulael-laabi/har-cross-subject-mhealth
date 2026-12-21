@@ -1,0 +1,89 @@
+model,strategy,run,n_train,n_test,f1_macro,accuracy,params
+knn,random,seed 42,3656,1567,0.9970700554624269,0.9968091895341417,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}"
+knn,random,seed 43,3656,1567,0.9965784094851814,0.99617102744097,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,random,seed 44,3656,1567,0.9987795504993288,0.9987236758136566,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,random,seed 45,3656,1567,0.9951611998532558,0.9948947032546267,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,random,seed 46,3656,1567,0.9923543573837746,0.9917038927887684,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}"
+knn,stratified,seed 42,3656,1567,0.9981832207379532,0.998085513720485,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}"
+knn,stratified,seed 43,3656,1567,0.9933741337446061,0.9929802169751116,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}"
+knn,stratified,seed 44,3656,1567,0.9975964726621318,0.9974473516273133,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}"
+knn,stratified,seed 45,3656,1567,0.9964144395652051,0.99617102744097,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}"
+knn,stratified,seed 46,3656,1567,0.9939712109399149,0.9936183790682833,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}"
+knn,temporal,single split,3435,1662,0.9749892512858568,0.9741275571600482,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}"
+knn,subject_holdout,single split,4188,1035,0.9731388495873238,0.9816425120772947,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}"
+knn,loso,subject 1,4687,536,0.9295446700495694,0.9309701492537313,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,loso,subject 2,4681,542,0.8729419297775372,0.9114391143911439,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}"
+knn,loso,subject 3,4684,539,0.8830851063829787,0.9053803339517625,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,loso,subject 4,4684,539,0.9332644894797987,0.9387755102040817,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,loso,subject 5,4706,517,0.8978755101339827,0.9342359767891683,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}"
+knn,loso,subject 6,4733,490,0.8372854048562384,0.8163265306122449,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}"
+knn,loso,subject 7,4705,518,0.9962944664031621,0.9961389961389961,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,loso,subject 8,4716,507,0.7036761991618352,0.7297830374753451,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,loso,subject 9,4701,522,0.9688621036016646,0.9865900383141762,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,loso,subject 10,4710,513,0.9962944664031621,0.9961013645224172,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}"
+logreg,random,seed 42,3656,1567,1.0,1.0,{'clf__C': 0.1}
+logreg,random,seed 43,3656,1567,0.9987726488495299,0.9987236758136566,{'clf__C': 1}
+logreg,random,seed 44,3656,1567,0.9993332802082504,0.9993618379068283,{'clf__C': 1}
+logreg,random,seed 45,3656,1567,1.0,1.0,{'clf__C': 1}
+logreg,random,seed 46,3656,1567,0.9987804979237155,0.9987236758136566,{'clf__C': 1}
+logreg,stratified,seed 42,3656,1567,0.9993637842694447,0.9993618379068283,{'clf__C': 1}
+logreg,stratified,seed 43,3656,1567,0.9987895613276461,0.9987236758136566,{'clf__C': 0.1}
+logreg,stratified,seed 44,3656,1567,0.9987915501321192,0.9987236758136566,{'clf__C': 1}
+logreg,stratified,seed 45,3656,1567,0.9994046935660131,0.9993618379068283,{'clf__C': 1}
+logreg,stratified,seed 46,3656,1567,0.9975820410945676,0.9974473516273133,{'clf__C': 0.01}
+logreg,temporal,single split,3435,1662,0.9966573349422535,0.9963898916967509,{'clf__C': 1}
+logreg,subject_holdout,single split,4188,1035,0.9955642383230933,0.9951690821256038,{'clf__C': 1}
+logreg,loso,subject 1,4687,536,0.9052547380839536,0.9197761194029851,{'clf__C': 1}
+logreg,loso,subject 2,4681,542,0.9080417475879021,0.9354243542435424,{'clf__C': 0.01}
+logreg,loso,subject 3,4684,539,0.9838949171901771,0.9833024118738405,{'clf__C': 1}
+logreg,loso,subject 4,4684,539,0.9133959830477244,0.9257884972170687,{'clf__C': 0.01}
+logreg,loso,subject 5,4706,517,1.0,1.0,{'clf__C': 0.1}
+logreg,loso,subject 6,4733,490,0.8888888888888888,0.9040816326530612,{'clf__C': 1}
+logreg,loso,subject 7,4705,518,1.0,1.0,{'clf__C': 0.1}
+logreg,loso,subject 8,4716,507,0.9466521163398077,0.9447731755424064,{'clf__C': 1}
+logreg,loso,subject 9,4701,522,1.0,1.0,{'clf__C': 1}
+logreg,loso,subject 10,4710,513,1.0,1.0,{'clf__C': 0.01}
+svm,random,seed 42,3656,1567,1.0,1.0,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,random,seed 43,3656,1567,1.0,1.0,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,random,seed 44,3656,1567,0.9929578284019134,0.99234205488194,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,random,seed 45,3656,1567,1.0,1.0,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,random,seed 46,3656,1567,0.9993513344337931,0.9993618379068283,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,stratified,seed 42,3656,1567,0.995816078955435,0.9955328653477984,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,stratified,seed 43,3656,1567,1.0,1.0,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,stratified,seed 44,3656,1567,1.0,1.0,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,stratified,seed 45,3656,1567,1.0,1.0,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,stratified,seed 46,3656,1567,1.0,1.0,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,temporal,single split,3435,1662,0.9948441290188077,0.9945848375451264,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,subject_holdout,single split,4188,1035,0.9972329608499978,0.9971014492753624,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,loso,subject 1,4687,536,0.9051233771067785,0.917910447761194,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,loso,subject 2,4681,542,0.9359820559524002,0.948339483394834,"{'clf__C': 1, 'clf__gamma': 'scale'}"
+svm,loso,subject 3,4684,539,0.9893181818181818,0.9888682745825603,"{'clf__C': 10, 'clf__gamma': 'scale'}"
+svm,loso,subject 4,4684,539,0.9069570135746606,0.922077922077922,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,loso,subject 5,4706,517,1.0,1.0,"{'clf__C': 10, 'clf__gamma': 0.001}"
+svm,loso,subject 6,4733,490,0.8888888888888888,0.9040816326530612,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,loso,subject 7,4705,518,1.0,1.0,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,loso,subject 8,4716,507,0.9336202850315752,0.9329388560157791,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,loso,subject 9,4701,522,1.0,1.0,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,loso,subject 10,4710,513,1.0,1.0,"{'clf__C': 1, 'clf__gamma': 0.001}"
+random_forest,random,seed 42,3656,1567,0.9993696757593291,0.9993618379068283,"{'clf__max_depth': None, 'clf__n_estimators': 100}"
+random_forest,random,seed 43,3656,1567,1.0,1.0,"{'clf__max_depth': None, 'clf__n_estimators': 300}"
+random_forest,random,seed 44,3656,1567,1.0,1.0,"{'clf__max_depth': 10, 'clf__n_estimators': 300}"
+random_forest,random,seed 45,3656,1567,1.0,1.0,"{'clf__max_depth': None, 'clf__n_estimators': 300}"
+random_forest,random,seed 46,3656,1567,1.0,1.0,"{'clf__max_depth': None, 'clf__n_estimators': 300}"
+random_forest,stratified,seed 42,3656,1567,1.0,1.0,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
+random_forest,stratified,seed 43,3656,1567,0.9993910705158121,0.9993618379068283,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
+random_forest,stratified,seed 44,3656,1567,1.0,1.0,"{'clf__max_depth': 10, 'clf__n_estimators': 300}"
+random_forest,stratified,seed 45,3656,1567,1.0,1.0,"{'clf__max_depth': None, 'clf__n_estimators': 300}"
+random_forest,stratified,seed 46,3656,1567,1.0,1.0,"{'clf__max_depth': 10, 'clf__n_estimators': 300}"
+random_forest,temporal,single split,3435,1662,0.9982842893857627,0.9981949458483754,"{'clf__max_depth': None, 'clf__n_estimators': 300}"
+random_forest,subject_holdout,single split,4188,1035,1.0,1.0,"{'clf__max_depth': None, 'clf__n_estimators': 100}"
+random_forest,loso,subject 1,4687,536,0.9508664285707455,0.9496268656716418,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
+random_forest,loso,subject 2,4681,542,0.9455207815863553,0.948339483394834,"{'clf__max_depth': 10, 'clf__n_estimators': 300}"
+random_forest,loso,subject 3,4684,539,0.8764083304882213,0.8998144712430427,"{'clf__max_depth': 10, 'clf__n_estimators': 300}"
+random_forest,loso,subject 4,4684,539,0.9159147766484722,0.9257884972170687,"{'clf__max_depth': 10, 'clf__n_estimators': 300}"
+random_forest,loso,subject 5,4706,517,1.0,1.0,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
+random_forest,loso,subject 6,4733,490,0.8535491716066271,0.8326530612244898,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
+random_forest,loso,subject 7,4705,518,1.0,1.0,"{'clf__max_depth': 10, 'clf__n_estimators': 300}"
+random_forest,loso,subject 8,4716,507,0.9980216915700787,0.9980276134122288,"{'clf__max_depth': None, 'clf__n_estimators': 100}"
+random_forest,loso,subject 9,4701,522,1.0,1.0,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
+random_forest,loso,subject 10,4710,513,1.0,1.0,"{'clf__max_depth': None, 'clf__n_estimators': 100}"

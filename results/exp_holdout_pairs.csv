@@ -1,0 +1,21 @@
+model,holdout_subjects,f1_macro,note
+knn,"1,2",0.8474903497332086,
+knn,"3,4",0.9130488145511882,
+knn,"5,6",0.8200333119582509,
+knn,"7,8",0.8801257240816143,
+knn,"9,10",0.9731388495873238,default hold-out in config.yaml
+logreg,"1,2",0.8829218177415307,
+logreg,"3,4",0.9306899199731777,
+logreg,"5,6",0.9566229284539144,
+logreg,"7,8",0.9676569916201082,
+logreg,"9,10",0.9955642383230933,default hold-out in config.yaml
+svm,"1,2",0.9294353509299477,
+svm,"3,4",0.9190655489780241,
+svm,"5,6",0.9555555555555556,
+svm,"7,8",0.9622228316672707,
+svm,"9,10",0.9972329608499978,default hold-out in config.yaml
+random_forest,"1,2",0.9705537205566753,
+random_forest,"3,4",0.9404845527196843,
+random_forest,"5,6",0.918430484814186,
+random_forest,"7,8",0.990237666140517,
+random_forest,"9,10",1.0,default hold-out in config.yaml
