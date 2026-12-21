@@ -2,6 +2,13 @@
 
 The StandardScaler sits inside the Pipeline, so cross-validation fits it on
 training folds only (no normalization leakage).
+
+All four classifiers come from Prof. Moukafih's course: kNN (lecture 1),
+logistic regression (lecture 3), SVM (support vector machines lecture) and
+random forest (decision trees and ensemble methods). The scaler matters for
+kNN and SVM (distances / RBF kernel) and for the regularized logistic
+regression; random forest is scale-invariant, but keeping the same pipeline
+makes every experiment identical apart from the classifier.
 """
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
