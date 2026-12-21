@@ -11,6 +11,9 @@ def tune_and_fit(name: str, X, y, groups, config: dict):
 
     Using subject groups in the inner loop keeps hyperparameter selection
     consistent with the goal: generalizing to people not seen in training.
+    With LOSO outside (9 training subjects), 3 inner folds = 3 validation
+    subjects per fold. The test fold is never passed here: Exp C1 measures how
+    much the score would be inflated if it were.
     """
     search = GridSearchCV(
         build_model(name, config["seed"]),

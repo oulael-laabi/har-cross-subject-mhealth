@@ -23,20 +23,20 @@ tuning:
   inner_cv_folds: 3              # GroupKFold on training subjects only (nested CV)
   scoring: f1_macro
 
-models:
-  knn:
+models:                          # all four are in Prof. Moukafih's course outline
+  knn:                           # Lecture 1 (KNN); distance-based -> needs scaling
     n_neighbors: [3, 5, 9, 15]
     weights: [uniform, distance]
-  logreg:
+  logreg:                        # Lecture 3 (logistic regression); C = 1/regularization
     C: [0.01, 0.1, 1, 10]
-  svm:
+  svm:                           # Support Vector Machines lecture; RBF kernel
     C: [0.1, 1, 10]
     gamma: [scale, 0.01, 0.001]
-  random_forest:
+  random_forest:                 # Decision trees and ensemble methods (bagging + feature sampling)
     n_estimators: [100, 300]
     max_depth: [null, 10, 20]
 
-final_model: random_forest       # model trained by main.py and saved for test.py
+final_model: logreg              # chosen in Exp C3: tied with SVM in LOSO, simplest model
 output:
   model_path: models/best_model.pkl
   results_dir: results
