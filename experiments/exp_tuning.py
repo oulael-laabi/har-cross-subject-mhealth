@@ -163,7 +163,7 @@ def dot_plot(df, key, order, colors, labels, title, path):
 
 def plot_all(tuning, summary, results_dir):
     dot_plot(tuning, "protocol", TUNING, TUNING_COLORS, TUNING_LABELS,
-             "Choosing hyperparameters with the test person inflates LOSO F1",
+             "Tuning on the test person changes LOSO F1 by at most 1.4 points",
              results_dir / "fig_tuning.png")
     dot_plot(summary, "training", TRAINING, TRAINING_COLORS, TRAINING_LABELS,
              "Same test windows, different training data: personalized vs general",

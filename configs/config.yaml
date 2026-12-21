@@ -36,7 +36,7 @@ models:                          # all four are in Prof. Moukafih's course outli
     n_estimators: [100, 300]
     max_depth: [null, 10, 20]
 
-final_model: logreg              # chosen in Exp C3: same LOSO F1 as SVM/RF, lowest std, best worst-case, simplest
+final_model: logreg              # chosen in Exp C3: tied with SVM in LOSO, simplest model
 output:
   model_path: models/best_model.pkl
   results_dir: results
