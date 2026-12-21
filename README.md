@@ -1,7 +1,7 @@
 # Human Activity Recognition — Data Splitting and Cross-Subject Generalization
 
 Integrated Project (Machine Learning, IA-4A, 2026/2027) — Subject 15.
-Team: Oula EL-LAABI, Dina EL KETTANI, Haidala LAAROUSSI. Supervisor: Anass Knari.
+Team: Oula EL-LAABI, Dina EL KETTANI, Haidala LAAROUSSI. Supervisor: Anas Knari.
 
 We study how the evaluation protocol (random, stratified, temporal, subject-based
 splits, Leave-One-Subject-Out) changes the measured performance of classical
@@ -35,6 +35,35 @@ python -m experiments.exp_tuning
 
 All settings (window size/step, features, split strategy, hyperparameter grids,
 paths) are in `configs/config.yaml`.
+
+## Results (seed 42, macro-F1)
+
+| Question | Answer | Source |
+|---|---|---|
+| Does the split change the score? | Random split 0.996–1.000 for every model; LOSO 0.902–0.956 | `results/exp_splits.csv` |
+| Window overlap / global scaling leak? | < 1 point | `results/exp_overlap.csv`, `exp_normalization.csv` |
+| Tuning on the test person? | +0.2 to +1.4 points at most (oracle per person) | `results/exp_tuning.csv` |
+| Same person in train and test? | +3 to +9 points over LOSO: the main leak | `results/exp_personalized_summary.csv` |
+| Is the hold-out on subjects 9–10 representative? | No: easiest pair for every model (0.97–1.00 vs down to 0.82) | `results/exp_holdout_pairs.csv` |
+
+**Final model: logistic regression** (`C = 1`, StandardScaler in the pipeline),
+LOSO macro-F1 **0.955 ± 0.044** (worst subject 0.889). SVM (0.956) and random
+forest (0.954) are equivalent within one std; logistic regression has the lowest
+variance across people, the best worst case, and is the simplest and fastest.
+
+**Recommended protocol.**
+- *General-purpose HAR (new users):* report LOSO (or GroupKFold by subject),
+  with hyperparameters tuned by an inner GroupKFold on training subjects only
+  (nested CV), scaler fitted inside the pipeline. Report mean, std and the worst subject.
+- *Personalized HAR (the user provides labelled data):* split each person's
+  recording in time (beginning → train, end → test, with a gap), never at
+  random over overlapping windows. Adding the user's own data to a general
+  model gives 0.996–0.999 in our tests (same recording session, so optimistic).
+- Never report a random window-level split, and never a single subject hold-out alone.
+
+`test.py` runs on subjects 9 and 10, which `main.py` keeps out of training
+(F1 1.000 and 0.993). They are the easiest subjects (Exp B4): the LOSO score
+above is the honest estimate for a new user.
 
 ## Structure
 
