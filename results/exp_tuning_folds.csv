@@ -1,0 +1,271 @@
+model,subject,params,f1_macro
+knn,1,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.9295446700495694
+knn,1,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.9295446700495694
+knn,1,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.9318926352923768
+knn,1,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.9318926352923768
+knn,1,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.8995293411879564
+knn,1,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.8995293411879564
+knn,1,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.9002097158437348
+knn,1,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.9002097158437348
+knn,2,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.9113322135380959
+knn,2,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.9113322135380959
+knn,2,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.8997062394308731
+knn,2,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.8997062394308731
+knn,2,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.8949500471658008
+knn,2,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.8949500471658008
+knn,2,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.8729419297775372
+knn,2,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.8729419297775372
+knn,3,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.8814160401002505
+knn,3,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.8830851063829787
+knn,3,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.8980553086129942
+knn,3,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.8849705865086643
+knn,3,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.9177674359862817
+knn,3,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.9081161370570695
+knn,3,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.9459531881232873
+knn,3,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.9476488122176653
+knn,4,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.9332644894797987
+knn,4,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.9332644894797987
+knn,4,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.9243891724621546
+knn,4,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.9243891724621546
+knn,4,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.9296985093119878
+knn,4,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.9296985093119878
+knn,4,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.932259245979996
+knn,4,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.932259245979996
+knn,5,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.8983265627293617
+knn,5,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.8983265627293617
+knn,5,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.8978755101339827
+knn,5,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.8978755101339827
+knn,5,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.9074802706900669
+knn,5,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.920918003941727
+knn,5,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.9139137862730021
+knn,5,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.9097942405021144
+knn,6,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.8410161105293334
+knn,6,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.8410161105293334
+knn,6,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.8381188998651327
+knn,6,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.8381188998651327
+knn,6,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.832495629972517
+knn,6,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.832495629972517
+knn,6,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.8372854048562384
+knn,6,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.8372854048562384
+knn,7,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.9962944664031621
+knn,7,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.9962944664031621
+knn,7,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.9962944664031621
+knn,7,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.9962944664031621
+knn,7,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.9962944664031621
+knn,7,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.9962944664031621
+knn,7,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",1.0
+knn,7,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",1.0
+knn,8,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.7036761991618352
+knn,8,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.7036761991618352
+knn,8,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.6978410517744323
+knn,8,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.6978410517744323
+knn,8,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.7015185922860097
+knn,8,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.7015185922860097
+knn,8,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.7018474580974582
+knn,8,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.7018474580974582
+knn,9,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.9688621036016646
+knn,9,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.9688621036016646
+knn,9,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",0.9613492137211302
+knn,9,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",0.9613492137211302
+knn,9,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.9551923526242349
+knn,9,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.9551923526242349
+knn,9,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.9243380909486
+knn,9,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.9243380909486
+knn,10,"{'clf__n_neighbors': 3, 'clf__weights': 'uniform'}",0.9981460882461994
+knn,10,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}",0.9981460882461994
+knn,10,"{'clf__n_neighbors': 5, 'clf__weights': 'uniform'}",1.0
+knn,10,"{'clf__n_neighbors': 5, 'clf__weights': 'distance'}",1.0
+knn,10,"{'clf__n_neighbors': 9, 'clf__weights': 'uniform'}",0.9962944664031621
+knn,10,"{'clf__n_neighbors': 9, 'clf__weights': 'distance'}",0.9962944664031621
+knn,10,"{'clf__n_neighbors': 15, 'clf__weights': 'uniform'}",0.9944437584887024
+knn,10,"{'clf__n_neighbors': 15, 'clf__weights': 'distance'}",0.9944437584887024
+logreg,1,{'clf__C': 0.01},0.9051233771067785
+logreg,1,{'clf__C': 0.1},0.9052547380839536
+logreg,1,{'clf__C': 1},0.9052547380839536
+logreg,1,{'clf__C': 10},0.9099932052699465
+logreg,2,{'clf__C': 0.01},0.9080417475879021
+logreg,2,{'clf__C': 0.1},0.893989398939894
+logreg,2,{'clf__C': 1},0.883280137677943
+logreg,2,{'clf__C': 10},0.9096481229319512
+logreg,3,{'clf__C': 0.01},0.8835677448441981
+logreg,3,{'clf__C': 0.1},0.9857886422070349
+logreg,3,{'clf__C': 1},0.9838949171901771
+logreg,3,{'clf__C': 10},0.9526274445818145
+logreg,4,{'clf__C': 0.01},0.9133959830477244
+logreg,4,{'clf__C': 0.1},0.9102259492196599
+logreg,4,{'clf__C': 1},0.9413995660134216
+logreg,4,{'clf__C': 10},0.9396251110295383
+logreg,5,{'clf__C': 0.01},0.9981460882461994
+logreg,5,{'clf__C': 0.1},1.0
+logreg,5,{'clf__C': 1},1.0
+logreg,5,{'clf__C': 10},0.9982267496698736
+logreg,6,{'clf__C': 0.01},0.8888888888888888
+logreg,6,{'clf__C': 0.1},0.8888888888888888
+logreg,6,{'clf__C': 1},0.8888888888888888
+logreg,6,{'clf__C': 10},0.8888888888888888
+logreg,7,{'clf__C': 0.01},1.0
+logreg,7,{'clf__C': 0.1},1.0
+logreg,7,{'clf__C': 1},0.996249243799153
+logreg,7,{'clf__C': 10},0.996249243799153
+logreg,8,{'clf__C': 0.01},0.9425075343348137
+logreg,8,{'clf__C': 0.1},0.9486173850304285
+logreg,8,{'clf__C': 1},0.9466521163398077
+logreg,8,{'clf__C': 10},0.9360572491264175
+logreg,9,{'clf__C': 0.01},1.0
+logreg,9,{'clf__C': 0.1},1.0
+logreg,9,{'clf__C': 1},1.0
+logreg,9,{'clf__C': 10},1.0
+logreg,10,{'clf__C': 0.01},1.0
+logreg,10,{'clf__C': 0.1},0.9982267496698736
+logreg,10,{'clf__C': 1},0.9898882047459628
+logreg,10,{'clf__C': 10},0.9648849293028353
+svm,1,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",0.8548959846904763
+svm,1,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.7799482570806099
+svm,1,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.8308780480500714
+svm,1,"{'clf__C': 1, 'clf__gamma': 'scale'}",0.8830990869034347
+svm,1,"{'clf__C': 1, 'clf__gamma': 0.01}",0.8046044850211516
+svm,1,"{'clf__C': 1, 'clf__gamma': 0.001}",0.904891696192922
+svm,1,"{'clf__C': 10, 'clf__gamma': 'scale'}",0.8897983461870519
+svm,1,"{'clf__C': 10, 'clf__gamma': 0.01}",0.8046044850211516
+svm,1,"{'clf__C': 10, 'clf__gamma': 0.001}",0.9051233771067785
+svm,2,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",0.8909359090252863
+svm,2,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.9006219809827926
+svm,2,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.8665229746297817
+svm,2,"{'clf__C': 1, 'clf__gamma': 'scale'}",0.9359820559524002
+svm,2,"{'clf__C': 1, 'clf__gamma': 0.01}",0.9258238575004585
+svm,2,"{'clf__C': 1, 'clf__gamma': 0.001}",0.895401198075541
+svm,2,"{'clf__C': 10, 'clf__gamma': 'scale'}",0.9326343573991006
+svm,2,"{'clf__C': 10, 'clf__gamma': 0.01}",0.9307167424680509
+svm,2,"{'clf__C': 10, 'clf__gamma': 0.001}",0.8895867349688612
+svm,3,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",0.9803470234756128
+svm,3,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.8876570218942718
+svm,3,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.7905753911722914
+svm,3,"{'clf__C': 1, 'clf__gamma': 'scale'}",0.9893363475210445
+svm,3,"{'clf__C': 1, 'clf__gamma': 0.01}",0.8818320228183779
+svm,3,"{'clf__C': 1, 'clf__gamma': 0.001}",0.9875194415993325
+svm,3,"{'clf__C': 10, 'clf__gamma': 'scale'}",0.9893181818181818
+svm,3,"{'clf__C': 10, 'clf__gamma': 0.01}",0.8818320228183779
+svm,3,"{'clf__C': 10, 'clf__gamma': 0.001}",0.976500903811392
+svm,4,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",0.8975272148535652
+svm,4,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.888854230090752
+svm,4,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.7064130554716023
+svm,4,"{'clf__C': 1, 'clf__gamma': 'scale'}",0.9102259492196599
+svm,4,"{'clf__C': 1, 'clf__gamma': 0.01}",0.9131665370322358
+svm,4,"{'clf__C': 1, 'clf__gamma': 0.001}",0.9069570135746606
+svm,4,"{'clf__C': 10, 'clf__gamma': 'scale'}",0.9383280423280423
+svm,4,"{'clf__C': 10, 'clf__gamma': 0.01}",0.9372215567154387
+svm,4,"{'clf__C': 10, 'clf__gamma': 0.001}",0.9133959830477244
+svm,5,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",0.9389849121048398
+svm,5,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.839697593133712
+svm,5,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.7707057073241975
+svm,5,"{'clf__C': 1, 'clf__gamma': 'scale'}",0.9778870137307459
+svm,5,"{'clf__C': 1, 'clf__gamma': 0.01}",0.8864923988725458
+svm,5,"{'clf__C': 1, 'clf__gamma': 0.001}",1.0
+svm,5,"{'clf__C': 10, 'clf__gamma': 'scale'}",0.9800207639262939
+svm,5,"{'clf__C': 10, 'clf__gamma': 0.01}",0.8864923988725458
+svm,5,"{'clf__C': 10, 'clf__gamma': 0.001}",1.0
+svm,6,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",0.8888888888888888
+svm,6,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.8876015952344893
+svm,6,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.6869731884163124
+svm,6,"{'clf__C': 1, 'clf__gamma': 'scale'}",0.8888888888888888
+svm,6,"{'clf__C': 1, 'clf__gamma': 0.01}",0.8866455756878534
+svm,6,"{'clf__C': 1, 'clf__gamma': 0.001}",0.8888888888888888
+svm,6,"{'clf__C': 10, 'clf__gamma': 'scale'}",0.888095238095238
+svm,6,"{'clf__C': 10, 'clf__gamma': 0.01}",0.8866455756878534
+svm,6,"{'clf__C': 10, 'clf__gamma': 0.001}",0.8888888888888888
+svm,7,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",1.0
+svm,7,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.8863002939089895
+svm,7,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.9051987767584099
+svm,7,"{'clf__C': 1, 'clf__gamma': 'scale'}",1.0
+svm,7,"{'clf__C': 1, 'clf__gamma': 0.01}",0.8888888888888888
+svm,7,"{'clf__C': 1, 'clf__gamma': 0.001}",1.0
+svm,7,"{'clf__C': 10, 'clf__gamma': 'scale'}",1.0
+svm,7,"{'clf__C': 10, 'clf__gamma': 0.01}",0.8888888888888888
+svm,7,"{'clf__C': 10, 'clf__gamma': 0.001}",1.0
+svm,8,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",0.8737672975172974
+svm,8,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.8225248267212745
+svm,8,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.6579765545361875
+svm,8,"{'clf__C': 1, 'clf__gamma': 'scale'}",0.9284662375892253
+svm,8,"{'clf__C': 1, 'clf__gamma': 0.01}",0.8683877227612729
+svm,8,"{'clf__C': 1, 'clf__gamma': 0.001}",0.9336202850315752
+svm,8,"{'clf__C': 10, 'clf__gamma': 'scale'}",0.8960842272188662
+svm,8,"{'clf__C': 10, 'clf__gamma': 0.01}",0.8701862825826551
+svm,8,"{'clf__C': 10, 'clf__gamma': 0.001}",0.9396492396492396
+svm,9,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",1.0
+svm,9,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.9982267496698736
+svm,9,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.9051987767584099
+svm,9,"{'clf__C': 1, 'clf__gamma': 'scale'}",1.0
+svm,9,"{'clf__C': 1, 'clf__gamma': 0.01}",1.0
+svm,9,"{'clf__C': 1, 'clf__gamma': 0.001}",1.0
+svm,9,"{'clf__C': 10, 'clf__gamma': 'scale'}",1.0
+svm,9,"{'clf__C': 10, 'clf__gamma': 0.01}",1.0
+svm,9,"{'clf__C': 10, 'clf__gamma': 0.001}",1.0
+svm,10,"{'clf__C': 0.1, 'clf__gamma': 'scale'}",0.9981460882461994
+svm,10,"{'clf__C': 0.1, 'clf__gamma': 0.01}",0.9981460882461994
+svm,10,"{'clf__C': 0.1, 'clf__gamma': 0.001}",0.8922213944818062
+svm,10,"{'clf__C': 1, 'clf__gamma': 'scale'}",1.0
+svm,10,"{'clf__C': 1, 'clf__gamma': 0.01}",1.0
+svm,10,"{'clf__C': 1, 'clf__gamma': 0.001}",1.0
+svm,10,"{'clf__C': 10, 'clf__gamma': 'scale'}",0.9833229101521784
+svm,10,"{'clf__C': 10, 'clf__gamma': 0.01}",0.9958228905597327
+svm,10,"{'clf__C': 10, 'clf__gamma': 0.001}",0.9661375661375661
+random_forest,1,"{'clf__max_depth': None, 'clf__n_estimators': 100}",0.9562698290999728
+random_forest,1,"{'clf__max_depth': None, 'clf__n_estimators': 300}",0.9599541655039464
+random_forest,1,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",0.9508664285707455
+random_forest,1,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",0.958184090653757
+random_forest,1,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",0.9562698290999728
+random_forest,1,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",0.9599541655039464
+random_forest,2,"{'clf__max_depth': None, 'clf__n_estimators': 100}",0.945259341010329
+random_forest,2,"{'clf__max_depth': None, 'clf__n_estimators': 300}",0.953181979074917
+random_forest,2,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",0.9306619306619308
+random_forest,2,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",0.9455207815863553
+random_forest,2,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",0.945259341010329
+random_forest,2,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",0.953181979074917
+random_forest,3,"{'clf__max_depth': None, 'clf__n_estimators': 100}",0.8691145534519028
+random_forest,3,"{'clf__max_depth': None, 'clf__n_estimators': 300}",0.8764083304882213
+random_forest,3,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",0.8727838060790659
+random_forest,3,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",0.8764083304882213
+random_forest,3,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",0.8691145534519028
+random_forest,3,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",0.8764083304882213
+random_forest,4,"{'clf__max_depth': None, 'clf__n_estimators': 100}",0.9098482777337146
+random_forest,4,"{'clf__max_depth': None, 'clf__n_estimators': 300}",0.9159147766484722
+random_forest,4,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",0.9129252953695173
+random_forest,4,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",0.9159147766484722
+random_forest,4,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",0.9098482777337146
+random_forest,4,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",0.9159147766484722
+random_forest,5,"{'clf__max_depth': None, 'clf__n_estimators': 100}",1.0
+random_forest,5,"{'clf__max_depth': None, 'clf__n_estimators': 300}",1.0
+random_forest,5,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",1.0
+random_forest,5,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",1.0
+random_forest,5,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",1.0
+random_forest,5,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",1.0
+random_forest,6,"{'clf__max_depth': None, 'clf__n_estimators': 100}",0.8601190476190476
+random_forest,6,"{'clf__max_depth': None, 'clf__n_estimators': 300}",0.8588588588588588
+random_forest,6,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",0.8535491716066271
+random_forest,6,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",0.8550542547115935
+random_forest,6,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",0.8601190476190476
+random_forest,6,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",0.8588588588588588
+random_forest,7,"{'clf__max_depth': None, 'clf__n_estimators': 100}",0.998123550495467
+random_forest,7,"{'clf__max_depth': None, 'clf__n_estimators': 300}",0.998123550495467
+random_forest,7,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",1.0
+random_forest,7,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",1.0
+random_forest,7,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",0.998123550495467
+random_forest,7,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",0.998123550495467
+random_forest,8,"{'clf__max_depth': None, 'clf__n_estimators': 100}",0.9980216915700787
+random_forest,8,"{'clf__max_depth': None, 'clf__n_estimators': 300}",0.9922429730239578
+random_forest,8,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",0.9960339678984695
+random_forest,8,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",0.9902311585779328
+random_forest,8,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",0.9980216915700787
+random_forest,8,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",0.9922429730239578
+random_forest,9,"{'clf__max_depth': None, 'clf__n_estimators': 100}",1.0
+random_forest,9,"{'clf__max_depth': None, 'clf__n_estimators': 300}",1.0
+random_forest,9,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",1.0
+random_forest,9,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",1.0
+random_forest,9,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",1.0
+random_forest,9,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",1.0
+random_forest,10,"{'clf__max_depth': None, 'clf__n_estimators': 100}",1.0
+random_forest,10,"{'clf__max_depth': None, 'clf__n_estimators': 300}",1.0
+random_forest,10,"{'clf__max_depth': 10, 'clf__n_estimators': 100}",1.0
+random_forest,10,"{'clf__max_depth': 10, 'clf__n_estimators': 300}",1.0
+random_forest,10,"{'clf__max_depth': 20, 'clf__n_estimators': 100}",1.0
+random_forest,10,"{'clf__max_depth': 20, 'clf__n_estimators': 300}",1.0

@@ -1,0 +1,13 @@
+model,training,f1_mean,f1_std,f1_min,params
+knn,personalized,0.9751791358122162,0.031989067502389924,0.8890744568293103,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,general,0.9029939169511539,0.08648028901642817,0.6818181818181817,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+knn,general_plus_own,0.9959091818658002,0.005966018750864118,0.9821200510855683,"{'clf__n_neighbors': 3, 'clf__weights': 'distance'}"
+logreg,personalized,0.9920308136148653,0.010549965240922842,0.9714285714285714,{'clf__C': 1}
+logreg,general,0.9553934781107459,0.04478486618633534,0.8888888888888888,{'clf__C': 1}
+logreg,general_plus_own,0.9988876529477195,0.0022246941045606316,0.9944382647385984,{'clf__C': 1}
+svm,personalized,0.9798409719537966,0.029959392535842552,0.8972700219369224,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,general,0.9541613933940104,0.049205444813264644,0.8888888888888888,"{'clf__C': 1, 'clf__gamma': 0.001}"
+svm,general_plus_own,0.9983462941628265,0.004961117511520741,0.9834629416282642,"{'clf__C': 1, 'clf__gamma': 0.001}"
+random_forest,personalized,1.0,0.0,1.0,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
+random_forest,general,0.9492797560476613,0.05729347835491213,0.84375,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
+random_forest,general_plus_own,0.9983314794215795,0.002548707283067774,0.9944382647385984,"{'clf__max_depth': 10, 'clf__n_estimators': 100}"
