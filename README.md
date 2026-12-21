@@ -43,13 +43,16 @@ paths) are in `configs/config.yaml`.
 | Does the split change the score? | Random split 0.996–1.000 for every model; LOSO 0.902–0.956 | `results/exp_splits.csv` |
 | Window overlap / global scaling leak? | < 1 point | `results/exp_overlap.csv`, `exp_normalization.csv` |
 | Tuning on the test person? | +0.2 to +1.4 points at most (oracle per person) | `results/exp_tuning.csv` |
-| Same person in train and test? | +3 to +9 points over LOSO: the main leak | `results/exp_personalized_summary.csv` |
+| Same person in train and test? | random split 4 to 9 points above LOSO: the main leak | `results/exp_splits.csv` |
 | Is the hold-out on subjects 9–10 representative? | No: easiest pair for every model (0.97–1.00 vs down to 0.82) | `results/exp_holdout_pairs.csv` |
 
 **Final model: logistic regression** (`C = 1`, StandardScaler in the pipeline),
-LOSO macro-F1 **0.955 ± 0.044** (worst subject 0.889). SVM (0.956) and random
-forest (0.954) are equivalent within one std; logistic regression has the lowest
-variance across people, the best worst case, and is the simplest and fastest.
+LOSO macro-F1 **0.955 ± 0.044** (worst subject 0.889). It is tied with SVM
+(0.956 ± 0.044, worst subject 0.889); random forest has the same mean (0.954)
+but a weaker worst case (0.854). Among equivalent models we keep the simplest:
+linear, one hyperparameter, fastest to train and interpretable. With fixed
+hyperparameters (Exp C2) it is also the best general model (0.955) and the best
+general + own-data model (0.999).
 
 **Recommended protocol.**
 - *General-purpose HAR (new users):* report LOSO (or GroupKFold by subject),

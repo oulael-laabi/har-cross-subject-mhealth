@@ -68,10 +68,15 @@ segments (temporal split with a gap). Only the training data changes.
 ## 3.4 C3: final model and recommended protocol
 
 **Final model: logistic regression (C = 1).** LOSO 0.955 ± 0.044, worst subject
-0.889. SVM (0.956) and random forest (0.954) are equivalent within one standard
-deviation, so we choose on secondary criteria: lowest variance across people,
-best worst case (random forest falls to 0.854), lowest sensitivity to tuning,
-and the simplest and fastest model. `main.py` trains it on subjects 1–8;
+0.889. It is tied with SVM (0.956 ± 0.044, worst subject 0.889); random forest
+has the same mean (0.954) but a weaker worst case (0.854). Since the scores are
+equivalent within noise, we keep the simplest model: linear, a single
+hyperparameter, fastest to train, and interpretable (one weight per feature and
+class). With fixed hyperparameters (C2) it is also the best general model
+(0.955) and the best general + own-data model (0.999).
+Limitation: the final model is chosen by comparing outer LOSO scores, a mild
+selection effect of the same kind as C1; it is negligible here (differences
+below 0.002 between the three best models). `main.py` trains it on subjects 1–8;
 `test.py` gives F1 1.000 on subject 9 and 0.993 on subject 10 (the easiest
 pair, see §4.4, so the LOSO value is the one to report).
 
