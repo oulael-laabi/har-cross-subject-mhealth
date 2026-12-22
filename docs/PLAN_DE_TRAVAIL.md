@@ -51,8 +51,9 @@ Consignes du projet et correspondance avec le dépôt : `SUBJECT_AND_REQUIREMENT
 ## 4. Reste à faire avant la soutenance
 
 - [ ] **Rendre le dépôt GitHub public** (exigé par les consignes).
-- [ ] Rapport : §1 Objectif, §5 Limites et perspectives, intégrer l'Exp D dans §2–§4,
-      assemblage final (5–6 pages).
+- [x] Rapport : brouillons §1 Objectif (`report_section1_objective.md`) et §5 Limites et
+      perspectives (`report_section5_future_work.md`).
+- [ ] Rapport : intégrer l'Exp D dans §2–§4, assemblage final (5–6 pages).
 - [ ] Slides (10 min, même plan que le rapport) + démo (`test.py` ou notebook).
 - [ ] Chacun relance son expérience et sait l'expliquer ; chacun maîtrise aussi les
       expériences des deux autres.
