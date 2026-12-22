@@ -25,7 +25,8 @@ responsible** for each part, so that each part has a clear point of contact.
 
 **Shared by the whole team:** Experiment D after the supervision meeting
 (`experiments/exp_extra.py`, `results/extra_*.csv`, `fig_class_balance.png`,
-`fig_correlation.png`, `fig_importance.png`, `fig_models.png`,
+`fig_correlation.png`, `fig_importance.png`, `fig_models.png`, validation curves
+`experiments/exp_validation_curve.py` → `exp_validation_curve*.csv`, `fig_validation_curve.png`,
 `docs/report_extra_analyses.md`), the notebook `notebooks/demo.ipynb`, `src/utils.py`,
 this README, the report §1 and §5, and the slides.
 
@@ -72,6 +73,7 @@ running, jumping) or 0 for unlabeled transitions. 1,215,745 rows in total.
 | **B** | `experiments/exp_splits.py` | How does the split change the score? Random, stratified, temporal, subject hold-out, LOSO × 4 models; per-subject LOSO, confusion matrix, every hold-out pair |
 | **C** | `experiments/exp_tuning.py` | Does tuning on the test person inflate the score (nested vs tuned-on-test vs oracle)? Personalized vs general model; choice of the final model |
 | **D** | `experiments/exp_extra.py` | Data cleaning, class balance, feature correlation and redundancy filter, feature importance, LDA / QDA, ROC-AUC, train-test gap (overfitting) |
+| D (curves) | `experiments/exp_validation_curve.py` | Validation curves under LOSO: macro F1 on the training subjects vs the unseen subject for C (logistic regression) and k (kNN) |
 
 ## Installation
 
@@ -99,6 +101,7 @@ python -m experiments.exp_preprocessing_leakage  # A  preprocessing leakage
 python -m experiments.exp_splits                 # B  split strategies
 python -m experiments.exp_tuning                 # C  tuning leakage, final model
 python -m experiments.exp_extra                  # D  supervision-meeting points
+python -m experiments.exp_validation_curve       # D  validation curves (C, k)
 # B, C and D accept --plot-only to redraw their figures from results/
 ```
 
