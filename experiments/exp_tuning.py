@@ -1,4 +1,4 @@
-"""Experiment C (owner: Haidala) — hyperparameter tuning leakage and final protocol.
+"""Experiment C (owner: Haidala LAAROUSSI) — hyperparameter tuning leakage and final protocol.
 
 C1. Tuning on the test set. Outer loop = LOSO (10 unseen persons), four models.
     For every outer fold we fit every grid point on the training subjects and
