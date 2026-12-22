@@ -1,4 +1,7 @@
-"""Small shared helpers: configuration, seeding, persistence."""
+"""Small shared helpers: configuration, seeding, persistence.
+
+Owner: whole team.
+"""
 from pathlib import Path
 import pickle
 import random

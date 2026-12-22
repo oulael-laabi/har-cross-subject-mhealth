@@ -1,4 +1,4 @@
-"""Experiment D (owner: Oula) — points raised at the supervision meeting.
+"""Experiment D (owner: whole team) — points raised at the supervision meeting.
 
 D1. Data cleaning: missing / infinite values, duplicated rows, constant channels
     on the raw recordings, and the class balance of the windows we train on.

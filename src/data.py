@@ -1,5 +1,7 @@
 """Loading the raw MHEALTH log files.
 
+Owner: Oula EL-LAABI.
+
 Each ``mHealth_subjectN.log`` holds 24 tab-separated columns sampled at 50 Hz:
 23 sensor channels followed by the activity label (0 = no activity).
 """

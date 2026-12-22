@@ -1,5 +1,7 @@
 """Model definitions: classical classifiers from the course, wrapped with scaling.
 
+Owner: Haidala LAAROUSSI.
+
 The StandardScaler sits inside the Pipeline, so cross-validation fits it on
 training folds only (no normalization leakage).
 
