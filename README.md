@@ -34,6 +34,8 @@ python -m experiments.exp_tuning
 python -m experiments.exp_extra
 ```
 
+**Notebook walkthrough:** `notebooks/demo.ipynb` (also runs on Google Colab: it clones the repo and downloads MHEALTH from UCI) reproduces the pipeline, the random-vs-LOSO result, the final model and `test.py` in about one minute, and shows the results of every experiment.
+
 All settings (window size/step, features, split strategy, hyperparameter grids,
 paths) are in `configs/config.yaml`.
 
