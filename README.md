@@ -34,7 +34,8 @@ running, jumping) or 0 for unlabeled transitions. 1,215,745 rows in total.
 4. **Scaling** — `StandardScaler` inside the scikit-learn `Pipeline`, so it is always
    fitted on the training part only.
 5. **Models** — k-nearest neighbours, logistic regression, SVM (RBF kernel) and random
-   forest (course models), plus LDA and QDA with shrinkage (Exp D).
+   forest, plus LDA and QDA with shrinkage (Gaussian discriminant analysis, Exp D);
+   all six are covered in Prof. Moukafih's course.
 6. **Evaluation** — macro F1 (main metric: every activity weighs the same; jumping is
    only 2.9 % of the windows), accuracy, and ROC-AUC in Exp D. Hyperparameters are tuned
    by `GridSearchCV` with `GroupKFold` on the training subjects only (nested CV).
@@ -140,5 +141,5 @@ above is the honest estimate for a new user.
 | `notebooks/demo.ipynb` | Walkthrough of the whole project (local or Google Colab) |
 | `results/` | CSV/JSON results and figures used in the report |
 | `models/best_model.pkl` | Final model (logistic regression) used by `test.py` |
-| `docs/` | Work plan and report section drafts |
+| `docs/` | Subject and requirements checklist, work plan, report section drafts |
 | `data/raw/` | MHEALTH logs (not versioned, see Installation) |
