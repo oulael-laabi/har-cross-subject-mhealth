@@ -10,8 +10,8 @@ kNN and SVM (distances / RBF kernel) and for the regularized logistic
 regression; random forest is scale-invariant, but keeping the same pipeline
 makes every experiment identical apart from the classifier.
 
-LDA and QDA (Gaussian generative classifiers, suggested by the supervisor) are
-compared in experiments/exp_extra.py. LDA uses the ``lsqr`` solver so that its
+LDA and QDA (Gaussian discriminant analysis, lecture 4; added after the
+supervision meeting) are compared in experiments/exp_extra.py. LDA uses the ``lsqr`` solver so that its
 covariance can be shrunk; QDA estimates one covariance matrix per activity,
 which needs shrinkage (``eigen`` solver): with 161 strongly correlated features
 and only ~90-150 jumping windows per training fold, the unregularized

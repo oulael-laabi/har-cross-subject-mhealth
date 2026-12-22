@@ -1,90 +1,67 @@
 # Plan de travail — Groupe sujet 15 (HAR, MHEALTH)
 
-Équipe : **Oula EL-LAABI · Dina EL KETTANI · Haidala LAAROUSSI** — Encadrant : Anass Knari
+Équipe : **Oula EL-LAABI · Dina EL KETTANI · Haidala LAAROUSSI** — Encadrant : Anas Knari
 
-## 1. Ce qui est déjà en place (pipeline commun, à ne plus modifier sans accord des 3)
+Soutenance : **mercredi 23 décembre 2026, 12h00, Teams** — 10 min de présentation +
+5 min de questions, caméras allumées, note individuelle (chacun présente et répond à au
+moins une question ; les questions peuvent porter sur **tout** le projet).
 
-- `data/raw/MHEALTHDATASET/` : les 10 fichiers (exclus de git via `.gitignore`).
-- Pipeline de référence : suppression du label 0 → fenêtres de 128 échantillons (2,56 s)
-  **à l'intérieur de chaque segment d'activité** → 7 statistiques × 23 canaux = 161 features
-  → `StandardScaler` dans le `Pipeline` (ajusté sur le train uniquement) → classifieur.
-- `python main.py` et `python test.py` fonctionnent (vérifié le 24/11/2026).
+## 1. Pipeline commun (figé)
 
-## 2. Ce que disent déjà les données (mesures du 24/11, sans tuning)
+Suppression du label 0 (72 % des lignes) → fenêtres de 128 échantillons (2,56 s, pas 64 =
+50 % de chevauchement) **à l'intérieur de chaque segment d'activité** → 7 statistiques ×
+23 canaux = 161 features → `StandardScaler` dans le `Pipeline` (ajusté sur le train
+uniquement) → classifieur. Paramètres dans `configs/config.yaml`.
 
-| Capteurs | Modèle | Split aléatoire | Split temporel | LOSO (moyenne) | LOSO (pire sujet) |
-|---|---|---|---|---|---|
-| Tous (23 canaux) | kNN | 0,999 | 0,979 | 0,905 | 0,698 |
-| Tous (23 canaux) | Random Forest | 0,999 | 0,998 | 0,954 | 0,860 |
-| Accéléro poitrine seul | kNN | 0,983 | 0,983 | 0,760 | 0,513 |
-| Accéléro poitrine seul | Random Forest | 0,984 | 0,982 | 0,803 | 0,664 |
-| Accéléro bras seul | kNN | 0,965 | 0,937 | 0,691 | 0,474 |
-
-(F1-macro, fenêtres 128 / pas 64.)
-
-À retenir pour le rapport :
-1. **Le split aléatoire ment** : ~0,999 alors qu'une personne jamais vue tombe à 0,70 (kNN).
-2. **Le choix des sujets de test compte énormément** : avec les sujets 9 et 10 en hold-out,
-   le Random Forest obtient 1,000 — mais un autre sujet descend à 0,86. Un seul hold-out
-   ne suffit pas → LOSO.
-3. Avec les 23 canaux le problème est presque trop facile ; l'écart devient spectaculaire
-   avec un seul capteur (poitrine : 0,98 → 0,76). Bonne piste pour rendre les expériences parlantes.
-
-## 3. Répartition
+## 2. Répartition et état
 
 | | Oula | Dina | Haidala |
 |---|---|---|---|
-| Code | `src/data.py`, `src/preprocessing.py` | `src/evaluate.py` | `src/model.py`, `src/train.py`, `main.py`, `test.py`, `config.yaml` |
-| Expérience | **A** `experiments/exp_preprocessing_leakage.py` : chevauchement 0/50/75 %, normalisation globale vs par fold, sous-ensembles de capteurs | **B** `experiments/exp_splits.py` : aléatoire, stratifié, temporel, hold-out sujets, LOSO ; F1 par sujet, plusieurs seeds | **C** `experiments/exp_tuning.py` : tuning sur le test vs nested CV ; protocole personnalisé vs général |
-| Rapport | §2 Prétraitement | §4 Évaluation et résultats | §3 Modèles et hyperparamètres + recommandation finale |
-| Oral (15 min) | ~5 min | ~5 min | ~5 min |
+| Modules | `src/data.py`, `src/preprocessing.py` | `src/evaluate.py` | `src/model.py`, `src/train.py`, `main.py`, `test.py`, `config.yaml` |
+| Expérience | **A** `exp_preprocessing_leakage.py` ✅ | **B** `exp_splits.py` ✅ | **C** `exp_tuning.py` ✅ |
+| Rapport | §2 Prétraitement ✅ brouillon | §4 Évaluation ✅ brouillon | §3 Modèles ✅ brouillon |
+| Oral (10 min) | ~3 min : tâche, données, prétraitement, Exp A | ~3 min : découpages, LOSO, Exp B | ~3 min : tuning, modèle final, démo, conclusion |
 
-Ensemble : §1 Objectif, §5 Limites et perspectives, relecture croisée du code (chacun relit le module d'un autre).
+**Exp D** (`exp_extra.py`, points du suivi avec l'encadrant) ✅ : data cleaning, équilibre
+des classes, heatmap de corrélation et élimination de features, importance des features,
+LDA / QDA (cours, chapitre 4 GDA), ROC-AUC, overfitting. Texte : `report_extra_analyses.md`.
 
-## 4. Étapes
+**Notebook** `notebooks/demo.ipynb` ✅ : tout le projet en ~1 min (local ou Colab).
 
-1. **Semaine 1** — chacun lit le code commun, lance `main.py`, et implémente son expérience.
-2. **Semaine 2** — résultats en CSV dans `results/` + 1–2 figures chacun ; réunion pour croiser les conclusions.
-3. **Semaine 3** — rapport (5–6 pages), slides, README final, nettoyage du code, repo GitHub public.
+Consignes du projet et correspondance avec le dépôt : `SUBJECT_AND_REQUIREMENTS.md`.
+
+## 3. Points demandés au suivi → où ils sont traités
+
+| Point de l'encadrant | Où |
+|---|---|
+| Visualiser les signaux | EDA `fig_eda_signals.png`, notebook §1 |
+| Équilibre des catégories, est-ce normal ? | D1 `fig_class_balance.png` (oui : sauts = 20 s au lieu de 1 min) |
+| Data cleaning | D1 `extra_data_quality.csv` (0 manquant, 0 doublon) |
+| Feature engineering | §2, Exp A3 (capteurs) |
+| Corrélation (heatmap), élimination ? | D2 `fig_correlation.png`, `extra_correlation.csv` |
+| Normalisation / standardisation ? | Exp A2 (scaler global vs par fold) |
+| Feature la plus importante | D3 `fig_importance.png` (cheville 47 %, ECG 0,2 %) |
+| Train / test / validation | Exp B (5 découpages) + nested CV (Exp C) |
+| Modèles : KNN, linéaire, LDA, QDA | Exp B/C (kNN, régression logistique, SVM, RF) + D4 (LDA, QDA) |
+| Optimiser les hyperparamètres | Exp C (GridSearchCV + GroupKFold, nested) |
+| Métrique adaptée, AUC | D4 (ROC-AUC sature à 0,97–0,999 → F1-macro gardé) |
+| Validation croisée, overfitting ? | LOSO partout ; D4 écart train/test (4–10 points) |
+| `.pkl`, `main.py` | `models/best_model.pkl`, `main.py`, `test.py` |
+
+## 4. Reste à faire avant la soutenance
+
+- [ ] **Rendre le dépôt GitHub public** (exigé par les consignes).
+- [ ] Rapport : §1 Objectif, §5 Limites et perspectives, intégrer l'Exp D dans §2–§4,
+      assemblage final (5–6 pages).
+- [ ] Slides (10 min, même plan que le rapport) + démo (`test.py` ou notebook).
+- [ ] Chacun relance son expérience et sait l'expliquer ; chacun maîtrise aussi les
+      expériences des deux autres.
+- [ ] Répétition chronométrée (10 min max).
 
 ## 5. Règles communes
 
 - Tous les paramètres dans `configs/config.yaml`, aucun chemin en dur.
-- Chaque résultat du rapport doit sortir d'un script de `experiments/` (reproductible).
-- Modèles uniquement ceux du cours de M. Moukafih.
-- Une branche git par personne, fusion après relecture.
-
-## 6. Tâches détaillées
-
-### Oula — Prétraitement et fuites liées au prétraitement (Expérience A)
-- [x] Relire et commenter `src/data.py` et `src/preprocessing.py` (responsable de ces modules).
-- [x] Analyse exploratoire : répartition des labels (72 % de label 0), durée par activité et par sujet, allure des signaux → 1 figure.
-- [x] Justifier : suppression du label 0, fenêtre 2,56 s, fenêtres à l'intérieur des segments, choix des 7 statistiques.
-- [x] A1 — Chevauchement : pas = 128 / 64 / 32 (0 / 50 / 75 %), split aléatoire vs LOSO → `results/exp_overlap.csv` + figure.
-- [x] A2 — Normalisation : scaler ajusté sur toutes les données avant le split vs dans le Pipeline → `results/exp_normalization.csv`.
-- [x] A3 (option) — Sous-ensembles de capteurs : tous / poitrine / cheville / bras.
-- [~] Rapport §2 Prétraitement : brouillon dans `docs/report_section2_preprocessing.md` ; slides à faire.
-
-### Dina — Stratégies de découpage (Expérience B)
-- [ ] Relire et commenter `src/evaluate.py` (responsable de ce module).
-- [ ] B1 — Comparer aléatoire, stratifié, temporel, hold-out sujets, LOSO avec les 4 modèles → `results/exp_splits.csv`.
-- [ ] B2 — Répéter aléatoire / stratifié avec 5 seeds pour avoir un écart-type.
-- [ ] B3 — F1 par sujet en LOSO : quel sujet est le plus difficile, quelles activités sont confondues (matrice de confusion).
-- [ ] B4 — Montrer que le hold-out {9, 10} donne 1,000 alors que d'autres sujets sont bien plus bas.
-- [ ] Figure : F1 par stratégie (barres groupées par modèle).
-- [ ] Rapport §4 Évaluation et résultats (~1,5 page) + ses slides.
-
-### Haidala — Modèles, tuning et protocole final (Expérience C)
-- [ ] Relire et commenter `src/model.py`, `src/train.py`, `main.py`, `test.py`, `configs/config.yaml` (responsable).
-- [ ] Vérifier que les 4 modèles et leurs grilles correspondent au cours de M. Moukafih ; ajuster les grilles.
-- [ ] C1 — Tuning sur le test (meilleur point choisi sur le score LOSO de test) vs nested CV → écart d'optimisme → `results/exp_tuning.csv`.
-- [ ] C2 — Personnalisé (train/test sur la même personne, split temporel) vs général (LOSO) → `results/exp_personalized_vs_general.csv`.
-- [ ] Choisir le modèle final et compléter le README (installation, entraînement, inférence).
-- [ ] Rapport §3 Modèles et hyperparamètres + recommandation de protocole (~1,5 page) + ses slides.
-
-### Tous les trois
-- [ ] Créer le repo GitHub public, une branche par personne, fusion après relecture.
-- [ ] Relecture croisée : Oula relit `evaluate.py`, Dina relit `train.py`, Haidala relit `preprocessing.py`.
-- [ ] Rapport §1 Objectif et §5 Limites / perspectives, mise en page finale (5–6 pages).
-- [ ] Slides communes (15 min), répétition de l'oral.
-- [ ] Nettoyage final : pas de code mort ni de `print` de debug ; `main.py` et `test.py` relancés sur une installation propre.
+- Chaque résultat du rapport sort d'un script de `experiments/` (reproductible).
+- Modèles du cours de M. Moukafih uniquement (kNN, régression logistique, SVM, arbres et
+  ensembles, LDA / QDA).
+- Une branche par sujet de travail, fusion par pull request.
