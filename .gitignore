@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+models/best_model_notebook.pkl
