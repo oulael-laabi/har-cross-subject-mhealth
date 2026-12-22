@@ -1,4 +1,6 @@
 # Central configuration: every path, window parameter and hyperparameter lives here.
+# Owner: Haidala LAAROUSSI (model grids, final model); windowing/features: Oula EL-LAABI;
+# evaluation: Dina EL KETTANI.
 seed: 42
 
 data:

@@ -1,4 +1,4 @@
-"""Experiment B (owner: Dina) — how the splitting strategy changes the estimate.
+"""Experiment B (owner: Dina EL KETTANI) — how the splitting strategy changes the estimate.
 
 Same windows, same 161 features, same models, same tuning protocol
 (GridSearchCV with GroupKFold over the *training* subjects, see src/train.py).

@@ -1,5 +1,7 @@
 """Inference on new, unseen samples with the saved model (independent of training).
 
+Owner: Haidala LAAROUSSI.
+
 Usage:
     python test.py                                  # first held-out subject from the config
     python test.py --log path/to/mHealth_subjectN.log

@@ -1,4 +1,4 @@
-"""Experiment A (owner: Oula) — leakage coming from preprocessing choices.
+"""Experiment A (owner: Oula EL-LAABI) — leakage coming from preprocessing choices.
 
 A1. Window overlap: step = size (0 %), size/2 (50 %), size/4 (75 %).
     For each overlap level, compare a random window-level split with LOSO.
