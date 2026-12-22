@@ -22,7 +22,6 @@ responsible** for each part, so that each part has a clear point of contact.
 | **Results** | `eda_summary.csv`, `exp_overlap.csv`, `exp_normalization.csv`, `exp_sensors.csv` | `exp_splits*.csv`, `exp_loso_*.csv`, `exp_holdout_pairs.csv` | `exp_tuning*.csv`, `exp_personalized*.csv`, `cv_loso_logreg.json`, `models/best_model.pkl` |
 | **Figures** | `fig_eda_*.png`, `fig_overlap.png`, `fig_sensors.png` | `fig_splits.png`, `fig_loso_subjects.png`, `fig_confusion_loso.png` | `fig_tuning.png`, `fig_personalized.png` |
 | **Report** | §2 Preprocessing (`docs/report_section2_preprocessing.md`) | §4 Evaluation (`docs/report_section4_evaluation.md`) | §3 Models (`docs/report_section3_models.md`) |
-| **Key finding** | Overlap and global scaling leak < 1 point; one sensor location: 0.998 → 0.688 | Random split 0.996–1.000 vs LOSO 0.902–0.956; hold-out 9–10 is the easiest pair | Tuning on test: ≤ 1.4 points; final model logistic regression, LOSO 0.955 ± 0.044 |
 
 **Shared by the whole team:** Experiment D after the supervision meeting
 (`experiments/exp_extra.py`, `results/extra_*.csv`, `fig_class_balance.png`,
@@ -50,7 +49,7 @@ running, jumping) or 0 for unlabeled transitions. 1,215,745 rows in total.
 ## Pipeline
 
 1. **Cleaning** — no missing, infinite or duplicated values and no constant channel
-   (checked in Exp D1); rows with label 0 (transitions, 72 %) are removed → 343,195 rows.
+   (Exp D1, `results/extra_data_quality.csv`); rows with label 0 (transitions, 72 %) are removed → 343,195 rows.
 2. **Windowing** — 128 samples (2.56 s), step 64 (50 % overlap), inside each activity
    segment so that a window never mixes two activities → 5,223 windows.
 3. **Features** — 7 statistics per channel (mean, std, min, max, median, IQR, RMS)
@@ -66,13 +65,13 @@ running, jumping) or 0 for unlabeled transitions. 1,215,745 rows in total.
 
 ## Experiments
 
-| Exp | Owner | Script | Question |
-|---|---|---|---|
-| EDA | Oula | `experiments/eda.py` | Label coverage, activity durations, raw signals (choice of window) |
-| **A** | **Oula EL-LAABI** | `experiments/exp_preprocessing_leakage.py` | Does preprocessing leak? Window overlap (0 / 50 / 75 %), scaler fitted on all data vs per fold, sensor subsets (kNN, random forest) |
-| **B** | **Dina EL KETTANI** | `experiments/exp_splits.py` | How does the split change the score? Random, stratified, temporal, subject hold-out, LOSO × 4 models; per-subject LOSO, confusion matrix, every hold-out pair |
-| **C** | **Haidala LAAROUSSI** | `experiments/exp_tuning.py` | Does tuning on the test person inflate the score (nested vs tuned-on-test vs oracle)? Personalized vs general model; choice of the final model |
-| **D** | Team (supervision meeting) | `experiments/exp_extra.py` | Data cleaning, class balance, feature correlation and redundancy filter, feature importance, LDA / QDA, ROC-AUC, train-test gap (overfitting) |
+| Exp | Script | Question |
+|---|---|---|
+| EDA | `experiments/eda.py` | Label coverage, activity durations, raw signals (choice of window) |
+| **A** | `experiments/exp_preprocessing_leakage.py` | Does preprocessing leak? Window overlap (0 / 50 / 75 %), scaler fitted on all data vs per fold, sensor subsets (kNN, random forest) |
+| **B** | `experiments/exp_splits.py` | How does the split change the score? Random, stratified, temporal, subject hold-out, LOSO × 4 models; per-subject LOSO, confusion matrix, every hold-out pair |
+| **C** | `experiments/exp_tuning.py` | Does tuning on the test person inflate the score (nested vs tuned-on-test vs oracle)? Personalized vs general model; choice of the final model |
+| **D** | `experiments/exp_extra.py` | Data cleaning, class balance, feature correlation and redundancy filter, feature importance, LDA / QDA, ROC-AUC, train-test gap (overfitting) |
 
 ## Installation
 
@@ -85,8 +84,7 @@ pip install -r requirements.txt
 Tested with Python 3.12 / 3.14 and scikit-learn 1.9.1 / 1.10. QDA's `solver` argument
 (Exp D only) needs a recent scikit-learn; every other script also runs on older versions.
 
-Download the dataset from UCI (https://archive.ics.uci.edu/dataset/319/mhealth+dataset)
-and extract it so that the files are in `data/raw/MHEALTHDATASET/mHealth_subject*.log`.
+Download MHEALTH from the UCI link in *Dataset* and extract it so that the files are in `data/raw/MHEALTHDATASET/mHealth_subject*.log`.
 
 ## Usage
 
@@ -106,18 +104,13 @@ python -m experiments.exp_extra                  # D  supervision-meeting points
 
 **Notebook walkthrough:** `notebooks/demo.ipynb` (also runs on Google Colab: it clones the repo and downloads MHEALTH from UCI) reproduces the pipeline, the random-vs-LOSO result, the final model and `test.py` in about one minute, and shows the results of every experiment.
 
-All settings (window size/step, features, split strategy, hyperparameter grids,
-paths) are in `configs/config.yaml`.
-
 ## Results (seed 42, macro-F1)
 
 | Question | Answer | Source |
 |---|---|---|
-| Is the data clean? | 0 missing, 0 infinite, 0 duplicated values; only label 0 (72 %) removed | `results/extra_data_quality.csv` |
-| Does the split change the score? | Random split 0.996–1.000 for every model; LOSO 0.902–0.956 | `results/exp_splits.csv` |
+| Does the split change the score? | Random split 0.996–1.000 for every model vs LOSO 0.902–0.956: having the same person in train and test is the main leak (4 to 9 points) | `results/exp_splits.csv` |
 | Window overlap / global scaling leak? | < 1 point | `results/exp_overlap.csv`, `exp_normalization.csv` |
 | Tuning on the test person? | +0.2 to +1.4 points at most (oracle per person) | `results/exp_tuning.csv` |
-| Same person in train and test? | random split 4 to 9 points above LOSO: the main leak | `results/exp_splits.csv` |
 | With a single sensor location? | The gap explodes: ankle only, kNN 0.998 (random) vs 0.688 (LOSO) | `results/exp_sensors.csv` |
 | Is the hold-out on subjects 9–10 representative? | No: easiest pair for every model (0.97–1.00 vs down to 0.82) | `results/exp_holdout_pairs.csv` |
 | Do LDA / QDA do better? | LDA 0.941, QDA 0.890 (unregularized QDA cannot be fitted: 161 correlated features, few jumping windows) | `results/extra_models.csv` |
@@ -145,8 +138,8 @@ general + own-data model (0.999).
 - Never report a random window-level split, and never a single subject hold-out alone.
 
 `test.py` runs on subjects 9 and 10, which `main.py` keeps out of training
-(F1 1.000 and 0.993). They are the easiest subjects (Exp B4): the LOSO score
-above is the honest estimate for a new user.
+(F1 1.000 and 0.993). Being the easiest pair (see *Results*), they are a demo,
+not the estimate: LOSO is.
 
 ## Structure
 
