@@ -28,15 +28,17 @@ from sklearn.svm import SVC
 
 def build_model(name: str, seed: int = 42) -> Pipeline:
     """Return an untrained ``scaler -> classifier`` pipeline."""
+    # Factories, so only the requested classifier is built (QDA's ``solver``
+    # argument needs a recent scikit-learn; older versions still run the rest).
     classifiers = {
-        "knn": KNeighborsClassifier(),
-        "logreg": LogisticRegression(max_iter=2000, random_state=seed),
-        "svm": SVC(random_state=seed),
-        "random_forest": RandomForestClassifier(random_state=seed, n_jobs=-1),
-        "lda": LinearDiscriminantAnalysis(solver="lsqr"),
-        "qda": QuadraticDiscriminantAnalysis(solver="eigen"),
+        "knn": lambda: KNeighborsClassifier(),
+        "logreg": lambda: LogisticRegression(max_iter=2000, random_state=seed),
+        "svm": lambda: SVC(random_state=seed),
+        "random_forest": lambda: RandomForestClassifier(random_state=seed, n_jobs=-1),
+        "lda": lambda: LinearDiscriminantAnalysis(solver="lsqr"),
+        "qda": lambda: QuadraticDiscriminantAnalysis(solver="eigen"),
     }
-    return Pipeline([("scaler", StandardScaler()), ("clf", classifiers[name])])
+    return Pipeline([("scaler", StandardScaler()), ("clf", classifiers[name]())])
 
 
 def param_grid(name: str, config: dict) -> dict:
