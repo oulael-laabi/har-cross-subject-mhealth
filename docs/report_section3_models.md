@@ -5,7 +5,8 @@
 
 ## 3.1 Models and search spaces
 
-Four classical classifiers from Prof. Moukafih's course, each in a
+Four classical classifiers from Prof. Moukafih's course (LDA and QDA, from the
+Gaussian discriminant analysis lecture, are compared in Experiment D), each in a
 `StandardScaler -> classifier` pipeline (src/model.py), so the scaler is fitted
 on training data only. Search spaces (configs/config.yaml):
 

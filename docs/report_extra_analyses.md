@@ -60,7 +60,8 @@ generalization test; the sensor-subset ablation (A3) is the causal evidence.
 
 ## LDA and QDA, AUC, overfitting (→ §3 Models, §4 Evaluation)
 
-LDA and QDA were added with the same protocol as the four course models
+LDA and QDA (Gaussian discriminant analysis, lecture 4 of the course) were
+added with the same protocol as the four other models
 (LOSO outside, GroupKFold tuning on training subjects inside). For each model we
 also report ROC-AUC (macro, one-vs-rest on predicted probabilities) and the
 macro F1 on the training subjects:
