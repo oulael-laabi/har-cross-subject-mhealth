@@ -9,7 +9,15 @@ random forest (decision trees and ensemble methods). The scaler matters for
 kNN and SVM (distances / RBF kernel) and for the regularized logistic
 regression; random forest is scale-invariant, but keeping the same pipeline
 makes every experiment identical apart from the classifier.
+
+LDA and QDA (Gaussian generative classifiers, suggested by the supervisor) are
+compared in experiments/exp_extra.py. LDA uses the ``lsqr`` solver so that its
+covariance can be shrunk; QDA estimates one covariance matrix per activity,
+which needs shrinkage (``eigen`` solver): with 161 strongly correlated features
+and only ~90-150 jumping windows per training fold, the unregularized
+covariance of that class is not even full rank.
 """
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticDiscriminantAnalysis
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
@@ -25,6 +33,8 @@ def build_model(name: str, seed: int = 42) -> Pipeline:
         "logreg": LogisticRegression(max_iter=2000, random_state=seed),
         "svm": SVC(random_state=seed),
         "random_forest": RandomForestClassifier(random_state=seed, n_jobs=-1),
+        "lda": LinearDiscriminantAnalysis(solver="lsqr"),
+        "qda": QuadraticDiscriminantAnalysis(solver="eigen"),
     }
     return Pipeline([("scaler", StandardScaler()), ("clf", classifiers[name])])
 
