@@ -1,5 +1,7 @@
 """Training entry point: load -> window -> features -> evaluate -> train final model -> save.
 
+Owner: Haidala LAAROUSSI.
+
 Usage:
     python main.py                      # uses configs/config.yaml
     python main.py --skip-cv            # only train and save the final model

@@ -1,5 +1,7 @@
 """Splitting strategies and metrics.
 
+Owner: Dina EL KETTANI.
+
 Every splitter returns a list of ``(train_idx, test_idx)`` pairs over windows,
 so all strategies can be compared with exactly the same model and features.
 

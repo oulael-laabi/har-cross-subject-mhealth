@@ -1,4 +1,4 @@
-"""Exploratory data analysis (owner: Oula) — facts that justify the preprocessing.
+"""Exploratory data analysis (owner: Oula EL-LAABI) — facts that justify the preprocessing.
 
 1. How much of each recording is labeled, and how long each activity lasts.
 2. Whether each activity is one contiguous block per subject (matters for

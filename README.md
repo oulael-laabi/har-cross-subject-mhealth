@@ -8,6 +8,30 @@ splits, Leave-One-Subject-Out) changes the measured performance of classical
 classifiers on the MHEALTH wearable-sensor dataset, and how overlapping windows,
 global normalization and tuning on the test set inflate those estimates.
 
+## Team and contributions
+
+This project is a collective work: the three of us designed the shared pipeline together,
+discussed every result and share the conclusions. The table shows who was **mainly
+responsible** for each part, so that each part has a clear point of contact.
+
+| | Oula EL-LAABI | Dina EL KETTANI | Haidala LAAROUSSI |
+|---|---|---|---|
+| **Topic** | Data, preprocessing and its leakage | Splitting strategies and evaluation | Models, tuning, final model and protocol |
+| **Code** | `src/data.py`, `src/preprocessing.py` | `src/evaluate.py` | `src/model.py`, `src/train.py`, `main.py`, `test.py`, `configs/config.yaml` |
+| **Experiments** | EDA (`experiments/eda.py`), **A** (`experiments/exp_preprocessing_leakage.py`) | **B** (`experiments/exp_splits.py`) | **C** (`experiments/exp_tuning.py`) |
+| **Results** | `eda_summary.csv`, `exp_overlap.csv`, `exp_normalization.csv`, `exp_sensors.csv` | `exp_splits*.csv`, `exp_loso_*.csv`, `exp_holdout_pairs.csv` | `exp_tuning*.csv`, `exp_personalized*.csv`, `cv_loso_logreg.json`, `models/best_model.pkl` |
+| **Figures** | `fig_eda_*.png`, `fig_overlap.png`, `fig_sensors.png` | `fig_splits.png`, `fig_loso_subjects.png`, `fig_confusion_loso.png` | `fig_tuning.png`, `fig_personalized.png` |
+| **Report** | §2 Preprocessing (`docs/report_section2_preprocessing.md`) | §4 Evaluation (`docs/report_section4_evaluation.md`) | §3 Models (`docs/report_section3_models.md`) |
+| **Key finding** | Overlap and global scaling leak < 1 point; one sensor location: 0.998 → 0.688 | Random split 0.996–1.000 vs LOSO 0.902–0.956; hold-out 9–10 is the easiest pair | Tuning on test: ≤ 1.4 points; final model logistic regression, LOSO 0.955 ± 0.044 |
+
+**Shared by the whole team:** Experiment D after the supervision meeting
+(`experiments/exp_extra.py`, `results/extra_*.csv`, `fig_class_balance.png`,
+`fig_correlation.png`, `fig_importance.png`, `fig_models.png`,
+`docs/report_extra_analyses.md`), the notebook `notebooks/demo.ipynb`, `src/utils.py`,
+this README, the report §1 and §5, and the slides.
+
+Each code file states its owner at the top of its docstring.
+
 ## Dataset
 
 [MHEALTH](https://archive.ics.uci.edu/dataset/319/mhealth+dataset) (UCI): **10 subjects**

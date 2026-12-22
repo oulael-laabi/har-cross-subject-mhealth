@@ -1,5 +1,7 @@
 """Segmentation into windows and per-window feature extraction.
 
+Owner: Oula EL-LAABI.
+
 Normalization is deliberately *not* done here: it lives inside the model
 pipeline (see ``src/model.py``) so it is always fitted on training folds only.
 """

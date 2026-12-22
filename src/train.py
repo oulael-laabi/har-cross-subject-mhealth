@@ -1,4 +1,7 @@
-"""Training logic: hyperparameter search on training data only, then fit."""
+"""Training logic: hyperparameter search on training data only, then fit.
+
+Owner: Haidala LAAROUSSI.
+"""
 import numpy as np
 from sklearn.model_selection import GridSearchCV, GroupKFold
 
