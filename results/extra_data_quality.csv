@@ -1,0 +1,9 @@
+check,value
+"rows (raw, all 10 subjects)",1215745
+missing values (NaN),0
+infinite values,0
+duplicated rows within a subject (signals + label),0
+constant channels,0
+"rows with label 0 (transitions, removed)",872550
+labeled rows kept,343195
+"windows (2.56 s, 50 % overlap)",5223

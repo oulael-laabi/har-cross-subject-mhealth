@@ -31,6 +31,7 @@ python -m experiments.eda
 python -m experiments.exp_splits
 python -m experiments.exp_preprocessing_leakage
 python -m experiments.exp_tuning
+python -m experiments.exp_extra
 ```
 
 All settings (window size/step, features, split strategy, hyperparameter grids,
@@ -45,6 +46,9 @@ paths) are in `configs/config.yaml`.
 | Tuning on the test person? | +0.2 to +1.4 points at most (oracle per person) | `results/exp_tuning.csv` |
 | Same person in train and test? | random split 4 to 9 points above LOSO: the main leak | `results/exp_splits.csv` |
 | Is the hold-out on subjects 9–10 representative? | No: easiest pair for every model (0.97–1.00 vs down to 0.82) | `results/exp_holdout_pairs.csv` |
+| Do LDA / QDA do better? | LDA 0.941, QDA 0.890 (unregularized QDA cannot be fitted: 161 correlated features, few jumping windows) | `results/extra_models.csv` |
+| Redundant features? | 223 pairs with \|r\| > 0.9; dropping \|r\| > 0.95 (161 → 111 features) keeps F1 at 0.956 | `results/extra_correlation.csv` |
+| Which sensors matter? | Ankle 47 %, arm 33 %, chest acc. 20 %, ECG 0.2 % (random forest importance) | `results/extra_importance.csv` |
 
 **Final model: logistic regression** (`C = 1`, StandardScaler in the pipeline),
 LOSO macro-F1 **0.955 ± 0.044** (worst subject 0.889). It is tied with SVM
