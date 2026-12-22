@@ -23,7 +23,7 @@ tuning:
   inner_cv_folds: 3              # GroupKFold on training subjects only (nested CV)
   scoring: f1_macro
 
-models:                          # all four are in Prof. Moukafih's course outline
+models:                          # all six are in Prof. Moukafih's course outline
   knn:                           # Lecture 1 (KNN); distance-based -> needs scaling
     n_neighbors: [3, 5, 9, 15]
     weights: [uniform, distance]

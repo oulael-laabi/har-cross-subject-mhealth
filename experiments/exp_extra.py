@@ -9,7 +9,8 @@ D3. Feature importance: which statistics, channels and body locations the
     random forest relies on (impurity importance, fitted on all windows: this
     is descriptive, not an evaluation) and the logistic regression's
     standardized coefficients.
-D4. LDA and QDA added to the four course models, all evaluated with the same
+D4. LDA and QDA (Gaussian discriminant analysis, lecture 4) added to the four
+    other course models, all evaluated with the same
     protocol (LOSO outside, GroupKFold tuning inside). For every model we also
     report ROC-AUC (macro, one-vs-rest) and the F1 on the training subjects:
     a large train-test gap is overfitting to the people seen in training.
