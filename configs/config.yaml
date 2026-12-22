@@ -35,6 +35,10 @@ models:                          # all four are in Prof. Moukafih's course outli
   random_forest:                 # Decision trees and ensemble methods (bagging + feature sampling)
     n_estimators: [100, 300]
     max_depth: [null, 10, 20]
+  lda:                           # Linear discriminant analysis; shrinkage regularizes the shared covariance
+    shrinkage: [null, auto, 0.1, 0.5]
+  qda:                           # Quadratic discriminant analysis; one covariance per class -> needs shrinkage
+    shrinkage: [auto, 0.01, 0.1, 0.5]
 
 final_model: logreg              # chosen in Exp C3: tied with SVM in LOSO, simplest model
 output:
